@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moka Cafe | كافيه موكا</title>
+  <style>
+    :root {
+      --bg: #120e0c;
+      --card: #1f1915;
+      --card-2: #2a221d;
+      --accent: #d4a373;
+      --accent-2: #faedcd;
+      --text: #f7f2eb;
+      --muted: #b8aba0;
+      --border: #382d26;
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #281e18 0%, var(--bg) 55%);
+      color: var(--text);
+      padding-bottom: 105px;
+    }
+    header {
+      text-align: center;
+      padding: 26px 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(212, 163, 115, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    header h1 { margin: 0; font-size: 1.75rem; color: var(--accent-2); }
+    header p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    .controls {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 16px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18, 14, 12, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(56, 45, 38, 0.6);
+    }
+    .search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cats button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .cats button.active {
+      background: var(--accent);
+      color: #140f0c;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      padding: 14px 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .item h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+    .price { color: var(--accent); font-weight: 700; font-size: 0.98rem; }
+
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn.add {
+      background: var(--accent);
+      color: #140f0c;
+      border-color: var(--accent);
+    }
+    .qty-num { min-width: 20px; text-align: center; font-weight: 700; }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #191310;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 30;
+    }
+    .cart-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .order-types { display: flex; gap: 6px; }
+    .order-types button {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .order-types button.active {
+      background: var(--card-2);
+      color: var(--accent-2);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .send-btn {
+      background: var(--wa);
+      color: #071b0e;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Moka Cafe</div>
+    <h1>كافيه موكا</h1>
+    <p>منيو إلكتروني — اختر مشروباتك وأرسل الطلب مباشرة على واتساب</p>
+  </header>
+
+  <div class="controls">
+    <input class="search" id="search" type="search" placeholder="ابحث عن مشروب أو صنف..." oninput="renderList()" />
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div class="order-types" id="orderTypes">
+        <button class="active" data-type="صالة" onclick="setType(this)">صالة</button>
+        <button data-type="تيك أواي" onclick="setType(this)">تيك أواي</button>
+        <button data-type="دليفري" onclick="setType(this)">دليفري</button>
+      </div>
+      <div class="cart-row">
+        <div>
+          الأصناف: <strong id="count">0</strong> — الإجمالي: <strong id="total">0</strong> ج.م
+        </div>
+        <button class="send-btn" onclick="sendWhatsApp()">إرسال واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // غيّر الرقم لكود الدولة + الرقم بدون أصفار في البداية (مثال مصر: 2010xxxxxxxx)
+    const WHATSAPP_NUMBER = "201000000000";
+
+    const MENU = [
+      { id: 1, cat: "قهوة وموكا", name: "موكا كلاسيك", desc: "إسبريسو مع شوكولاتة وحليب مبخر", price: 70 },
+      { id: 2, cat: "قهوة وموكا", name: "وايت موكا", desc: "شوكولاتة بيضاء مع إسبريسو وحليب", price: 75 },
+      { id: 3, cat: "قهوة وموكا", name: "قهوة تركي", desc: "مضبوط / سادة / زيادة", price: 35 },
+      { id: 4, cat: "قهوة وموكا", name: "إسبريسو دبل", desc: "شوت مزدوج محمص بعناية", price: 50 },
+      { id: 5, cat: "مشروبات باردة", name: "آيس موكا", desc: "موكا مثلجة مع كريمة", price: 80 },
+      { id: 6, cat: "مشروبات باردة", name: "آيس لاتيه كراميل", desc: "حليب بارد وإسبريسو وكراميل", price: 78 },
+      { id: 7, cat: "مشروبات باردة", name: "ليمون نعناع فريش", desc: "منعش ومثلج", price: 55 },
+      { id: 8, cat: "حلويات", name: "مولتن كيك", desc: "كيك شوكولاتة ساخن بحشوة سائلة", price: 85 },
+      { id: 9, cat: "حلويات", name: "تشيز كيك", desc: "توت أو لوتس", price: 90 }
+    ];
+
+    let activeCat = "الكل";
+    let orderType = "صالة";
+    const cart = {};
+
+    function setType(btn) {
+      orderType = btn.dataset.type;
+      document.querySelectorAll("#orderTypes button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function renderCats() {
+      const cats = ["الكل", ...new Set(MENU.map(m => m.cat))];
+      const el = document.getElementById("cats");
+      el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.textContent = c;
+        if (c === activeCat) b.className = "active";
+        b.onclick = () => { activeCat = c; renderCats(); renderList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function changeQty(id, delta) {
+      const item = MENU.find(m => m.id === id);
+      if (!item) return;
+      const next = (cart[id]?.qty || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = { name: item.name, price: item.price, qty: next };
+      updateCart();
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const el = document.getElementById("list");
+      el.innerHTML = "";
+
+      const filtered = MENU.filter(m => {
+        const catOk = activeCat === "الكل" || m.cat === activeCat;
+        const qOk = !q || m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      if (!filtered.length) {
+        el.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;">لا توجد أصناف مطابقة</div>`;
+        return;
+      }
+
+      filtered.forEach(m => {
+        const qty = cart[m.id]?.qty || 0;
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div>
+            <h3>${m.name}</h3>
+            <div class="desc">${m.desc}</div>
+            <div class="price">${m.price} ج.م</div>
+          </div>
+          <div class="qty-box">
+            ${qty > 0 ? `<button class="qty-btn" onclick="changeQty(${m.id}, -1)">-</button><span class="qty-num">${qty}</span>` : ""}
+            <button class="qty-btn add" onclick="changeQty(${m.id}, 1)">+</button>
+          </div>
+        `;
+        el.appendChild(div);
+      });
+    }
+
+    function updateCart() {
+      let count = 0, total = 0;
+      Object.values(cart).forEach(v => { count += v.qty; total += v.qty * v.price; });
+      document.getElementById("count").textContent = count;
+      document.getElementById("total").textContent = total;
+    }
+
+    function sendWhatsApp() {
+      const items = Object.values(cart);
+      if (!items.length) return alert("اختر صنفاً واحداً على الأقل أولاً.");
+      let total = 0;
+      const lines = items.map(v => {
+        const sub = v.qty * v.price;
+        total += sub;
+        return `• ${v.name} × ${v.qty} = ${sub} ج.م`;
+      });
+      const text = [
+        "طلب جديد - كافيه موكا (Moka Cafe)",
+        `نوع الطلب: ${orderType}`,
+        "------------------------",
+        ...lines,
+        "------------------------",
+        `الإجمالي: ${total} ج.م`
+      ].join("\n");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    renderCats();
+    renderList();
+  </script>
+</body>
+</html>
