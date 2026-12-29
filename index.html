@@ -3,54 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moka Cafe | كافيه موكا</title>
+  <title>مطعم وكافيه موكا | Moka Coffee & Restaurant</title>
   <style>
     :root {
-      --bg: #120e0c;
-      --card: #1f1915;
-      --card-2: #2a221d;
-      --accent: #d4a373;
-      --accent-2: #faedcd;
-      --text: #f7f2eb;
-      --muted: #b8aba0;
-      --border: #382d26;
+      --bg: #15100d;
+      --card: #221a15;
+      --card-2: #2d221c;
+      --accent: #d49b6a;
+      --accent-2: #f6e7d7;
+      --text: #fbf6f0;
+      --muted: #c2b3a6;
+      --border: #3e3027;
       --wa: #25d366;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #281e18 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #2e2018 0%, var(--bg) 58%);
       color: var(--text);
-      padding-bottom: 105px;
+      padding-bottom: 124px;
     }
     header {
       text-align: center;
-      padding: 26px 16px 18px;
+      padding: 24px 16px 16px;
       border-bottom: 1px solid var(--border);
     }
     .badge {
       display: inline-block;
-      background: rgba(212, 163, 115, 0.14);
+      background: rgba(212, 155, 106, 0.14);
       color: var(--accent);
-      border: 1px solid rgba(212, 163, 115, 0.35);
+      border: 1px solid rgba(212, 155, 106, 0.35);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
       margin-bottom: 8px;
     }
-    header h1 { margin: 0; font-size: 1.75rem; color: var(--accent-2); }
-    header p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    header h1 { margin: 0; font-size: 1.7rem; color: var(--accent-2); }
+    header p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+    .phones span {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
 
     .controls {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 12px 16px 6px;
+      padding: 12px 16px 8px;
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(18, 14, 12, 0.92);
+      background: rgba(21, 16, 13, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(56, 45, 38, 0.6);
+      border-bottom: 1px solid rgba(62, 48, 39, 0.7);
     }
     .search {
       width: 100%;
@@ -64,12 +79,11 @@
       margin-bottom: 10px;
     }
     .search:focus { border-color: var(--accent); }
-
     .cats {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
     .cats::-webkit-scrollbar { display: none; }
@@ -81,11 +95,11 @@
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .cats button.active {
       background: var(--accent);
-      color: #140f0c;
+      color: #16100c;
       font-weight: 700;
       border-color: var(--accent);
     }
@@ -94,54 +108,69 @@
       display: grid;
       gap: 12px;
       padding: 14px 16px;
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
     }
     .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .item h3 { margin: 0 0 4px; font-size: 1.05rem; }
-    .desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
-    .price { color: var(--accent); font-weight: 700; font-size: 0.98rem; }
-
-    .qty-box { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .item h3 { margin: 0 0 4px; font-size: 1.04rem; }
+    .desc { color: var(--muted); font-size: 0.84rem; line-height: 1.4; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+    }
+    .size-pill .price { color: var(--accent); font-weight: 700; }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
     }
     .qty-btn.add {
       background: var(--accent);
-      color: #140f0c;
+      color: #16100c;
       border-color: var(--accent);
     }
-    .qty-num { min-width: 20px; text-align: center; font-weight: 700; }
+    .qty-num { min-width: 16px; text-align: center; font-weight: 700; }
 
     .cart-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #191310;
+      background: #1b1410;
       border-top: 1px solid var(--border);
       padding: 10px 16px;
       z-index: 30;
     }
     .cart-inner {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -165,14 +194,24 @@
       font-weight: 700;
     }
     .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .cart-actions { display: flex; gap: 8px; }
+    .clear-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
     .send-btn {
       background: var(--wa);
       color: #071b0e;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -180,13 +219,18 @@
 </head>
 <body>
   <header>
-    <div class="badge">Moka Cafe</div>
-    <h1>كافيه موكا</h1>
-    <p>منيو إلكتروني — اختر مشروباتك وأرسل الطلب مباشرة على واتساب</p>
+    <div class="badge">COFFEE &amp; RESTAURANT</div>
+    <h1>مطعم وكافيه موكا</h1>
+    <p>عجينة طازجة • مكونات مختارة • كل فنجان تجربة تستحقها</p>
+    <div class="phones">
+      <span>واتساب: 01204710269</span>
+      <span>01060977789</span>
+      <span>01055328050</span>
+    </div>
   </header>
 
   <div class="controls">
-    <input class="search" id="search" type="search" placeholder="ابحث عن مشروب أو صنف..." oninput="renderList()" />
+    <input class="search" id="search" type="search" placeholder="ابحث عن بيتزا، كريب، قهوة، موهيتو، سموزي..." oninput="renderList()" />
     <div class="cats" id="cats"></div>
   </div>
 
@@ -200,28 +244,236 @@
         <button data-type="دليفري" onclick="setType(this)">دليفري</button>
       </div>
       <div class="cart-row">
-        <div>
-          الأصناف: <strong id="count">0</strong> — الإجمالي: <strong id="total">0</strong> ج.م
+        <div>الأصناف: <strong id="count">0</strong> — الإجمالي: <strong id="total">0</strong> ج.م</div>
+        <div class="cart-actions">
+          <button class="clear-btn" onclick="clearCart()">تفريغ</button>
+          <button class="send-btn" onclick="sendWhatsApp()">إرسال واتساب</button>
         </div>
-        <button class="send-btn" onclick="sendWhatsApp()">إرسال واتساب</button>
       </div>
     </div>
   </div>
 
   <script>
-    // غيّر الرقم لكود الدولة + الرقم بدون أصفار في البداية (مثال مصر: 2010xxxxxxxx)
-    const WHATSAPP_NUMBER = "201000000000";
+    const WHATSAPP_NUMBER = "201204710269";
 
     const MENU = [
-      { id: 1, cat: "قهوة وموكا", name: "موكا كلاسيك", desc: "إسبريسو مع شوكولاتة وحليب مبخر", price: 70 },
-      { id: 2, cat: "قهوة وموكا", name: "وايت موكا", desc: "شوكولاتة بيضاء مع إسبريسو وحليب", price: 75 },
-      { id: 3, cat: "قهوة وموكا", name: "قهوة تركي", desc: "مضبوط / سادة / زيادة", price: 35 },
-      { id: 4, cat: "قهوة وموكا", name: "إسبريسو دبل", desc: "شوت مزدوج محمص بعناية", price: 50 },
-      { id: 5, cat: "مشروبات باردة", name: "آيس موكا", desc: "موكا مثلجة مع كريمة", price: 80 },
-      { id: 6, cat: "مشروبات باردة", name: "آيس لاتيه كراميل", desc: "حليب بارد وإسبريسو وكراميل", price: 78 },
-      { id: 7, cat: "مشروبات باردة", name: "ليمون نعناع فريش", desc: "منعش ومثلج", price: 55 },
-      { id: 8, cat: "حلويات", name: "مولتن كيك", desc: "كيك شوكولاتة ساخن بحشوة سائلة", price: 85 },
-      { id: 9, cat: "حلويات", name: "تشيز كيك", desc: "توت أو لوتس", price: 90 }
+      // بيتزا
+      { cat: "بيتزا", name: "مارجريتا", desc: "جبنة + صلصة", opts: [{ label: "صغير", price: 90 }, { label: "وسط", price: 125 }, { label: "كبير", price: 160 }] },
+      { cat: "بيتزا", name: "عشاق الجبن", desc: "مشكل جبن + صلصة + زيتون + فلفل", opts: [{ label: "صغير", price: 115 }, { label: "وسط", price: 150 }, { label: "كبير", price: 180 }] },
+      { cat: "بيتزا", name: "خضروات", desc: "مشروم + طماطم + فلفل + زيتون + جبنة", opts: [{ label: "صغير", price: 110 }, { label: "وسط", price: 140 }, { label: "كبير", price: 180 }] },
+      { cat: "بيتزا", name: "تشيكن رانش", desc: "صدور + فلفل + زيتون + جبن + رانش", opts: [{ label: "صغير", price: 135 }, { label: "وسط", price: 185 }, { label: "كبير", price: 235 }] },
+      { cat: "بيتزا", name: "تشيكن باربيكيو", desc: "صدور + فلفل + زيتون + جبن + باربيكيو", opts: [{ label: "صغير", price: 135 }, { label: "وسط", price: 180 }, { label: "كبير", price: 230 }] },
+      { cat: "بيتزا", name: "بيبروني", desc: "قطع بيبروني + زيتون + فلفل + جبن", opts: [{ label: "صغير", price: 130 }, { label: "وسط", price: 160 }, { label: "كبير", price: 200 }] },
+      { cat: "بيتزا", name: "لحمة مفروم", desc: "مفروم + زيتون + فلفل + جبن", opts: [{ label: "صغير", price: 120 }, { label: "وسط", price: 170 }, { label: "كبير", price: 220 }] },
+      { cat: "بيتزا", name: "هوت دوج", desc: "قطع هوت دوج + جبن + زيتون + فلفل", opts: [{ label: "صغير", price: 130 }, { label: "وسط", price: 150 }, { label: "كبير", price: 200 }] },
+      { cat: "بيتزا", name: "سوبر كرانشي", desc: "استربس + قشطة رومي + فلفل + جبن + زيتون", opts: [{ label: "صغير", price: 135 }, { label: "وسط", price: 185 }, { label: "كبير", price: 225 }] },
+      { cat: "بيتزا", name: "مكس دجاج", desc: "مشكل فراخ + جبن + زيتون + فلفل", opts: [{ label: "صغير", price: 135 }, { label: "وسط", price: 165 }, { label: "كبير", price: 210 }] },
+      { cat: "بيتزا", name: "مكس لحوم", desc: "مشكل لحوم + جبن + زيتون + فلفل", opts: [{ label: "صغير", price: 135 }, { label: "وسط", price: 170 }, { label: "كبير", price: 220 }] },
+      { cat: "بيتزا", name: "فورايت", desc: "عدد 8 أصناف مشكلين + جبن + زيتون + فلفل", opts: [{ label: "وسط", price: 210 }, { label: "كبير", price: 250 }] },
+      { cat: "بيتزا", name: "جمبري", desc: "قطع جمبري + جبن + زيتون + فلفل + رانش", opts: [{ label: "صغير", price: 170 }, { label: "وسط", price: 220 }, { label: "كبير", price: 250 }] },
+      { cat: "بيتزا", name: "مشكل سي فود", desc: "مأكولات بحرية + جبن + زيتون + فلفل + جبن + رانش", opts: [{ label: "وسط", price: 230 }, { label: "كبير", price: 280 }] },
+      { cat: "بيتزا", name: "موكا", desc: "مشكل لحوم وفراخ + جبن + زيتون + فلفل + جبن باربيكيو + رانش", opts: [{ label: "وسط", price: 230 }, { label: "كبير", price: 280 }] },
+      { cat: "بيتزا", name: "4K", desc: "طبق لحوم وفراخ + جبن + زيتون + فلفل + رانش + باربيكيو", opts: [{ label: "لارج", price: 320 }] },
+
+      // برجر وباستا ومقبلات
+      { cat: "برجر وباستا", name: "فراي تشيكن كلاسيك", desc: "برجر فراي تشيكن", opts: [{ label: "عادي", price: 110 }, { label: "دبل", price: 170 }] },
+      { cat: "برجر وباستا", name: "زنجر فراي تشيكن", desc: "برجر فراي تشيكن", opts: [{ label: "عادي", price: 120 }, { label: "دبل", price: 180 }] },
+      { cat: "برجر وباستا", name: "موكا فراس تشكين", desc: "حلقات بصل + أصابع موتزيلا + رومي مدخن", opts: [{ label: "عادي", price: 150 }, { label: "دبل", price: 210 }] },
+      { cat: "برجر وباستا", name: "نجرسكو دجاج", desc: "باستا", opts: [{ label: "طبق", price: 140 }] },
+      { cat: "برجر وباستا", name: "نجرسكو كفتة", desc: "باستا", opts: [{ label: "طبق", price: 140 }] },
+      { cat: "برجر وباستا", name: "نجرسكو استربس", desc: "باستا", opts: [{ label: "طبق", price: 140 }] },
+      { cat: "برجر وباستا", name: "فرن بشاميل", desc: "باستا", opts: [{ label: "طبق", price: 140 }] },
+      { cat: "برجر وباستا", name: "فاهيتا باستا", desc: "ريد صوص - شاورما - زيتون - رومي", opts: [{ label: "طبق", price: 140 }] },
+      { cat: "برجر وباستا", name: "بطاطس", desc: "مقبلات", opts: [{ label: "طبق", price: 40 }] },
+      { cat: "برجر وباستا", name: "بطاطس جبن", desc: "مقبلات", opts: [{ label: "طبق", price: 60 }] },
+      { cat: "برجر وباستا", name: "بطاطس فرسكس", desc: "مقبلات", opts: [{ label: "طبق", price: 60 }] },
+      { cat: "برجر وباستا", name: "حلقات بصل", desc: "مقبلات", opts: [{ label: "طبق", price: 60 }] },
+      { cat: "برجر وباستا", name: "أصابع موتزيلا", desc: "مقبلات", opts: [{ label: "طبق", price: 60 }] },
+      { cat: "برجر وباستا", name: "بطاطس استربس", desc: "مقبلات", opts: [{ label: "طبق", price: 80 }] },
+      { cat: "برجر وباستا", name: "بطاطس بيف", desc: "مقبلات", opts: [{ label: "طبق", price: 80 }] },
+
+      // فرنساوي وتورتيلا
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش بطاطس", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 40 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش بطاطس جبن", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 50 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش بانيه", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 70 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش هوت دوج", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 70 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش سوبر كرانشي", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش شاورما فراخ", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش زنجر", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش شيش", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش كوردن", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش كفتة", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ساندوتش شاورما لحمة", desc: "فرنساوي", opts: [{ label: "ساندوتش", price: 90 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف بطاطس", desc: "تورتيلا", opts: [{ label: "رول", price: 50 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف كرانشي", desc: "تورتيلا", opts: [{ label: "رول", price: 110 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف شيش", desc: "تورتيلا", opts: [{ label: "رول", price: 110 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف كرانشي + بطاطس", desc: "تورتيلا", opts: [{ label: "رول", price: 110 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف شاورما فراخ", desc: "تورتيلا", opts: [{ label: "رول", price: 110 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف كفتة", desc: "تورتيلا", opts: [{ label: "رول", price: 110 }] },
+      { cat: "فرنساوي وتورتيلا", name: "ملفوف موكا", desc: "كفتة + شيش + بطاطس", opts: [{ label: "رول", price: 130 }] },
+
+      // كريب
+      { cat: "كريب", name: "كريب بطاطس", desc: "كريب جبن + بطاطس", opts: [{ label: "كريب", price: 70 }] },
+      { cat: "كريب", name: "كريب ميكس جبن", desc: "كريب جبن + بطاطس", opts: [{ label: "كريب", price: 80 }] },
+      { cat: "كريب", name: "كريب بطاطس + جبن", desc: "كريب جبن + بطاطس", opts: [{ label: "كريب", price: 90 }] },
+      { cat: "كريب", name: "كريب بانيه", desc: "كريب فراخ", opts: [{ label: "كريب", price: 80 }] },
+      { cat: "كريب", name: "كريب سوبر كرانشي", desc: "كريب فراخ", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب شاورما فراخ", desc: "كريب فراخ", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب فاهيتا فراخ", desc: "كريب فراخ", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب شيش طاووق", desc: "كريب فراخ", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب كوردن بلو", desc: "كريب فراخ", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب زنجر سوبريم", desc: "كريب فراخ", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب صدور مشوية", desc: "كريب فراخ", opts: [{ label: "كريب", price: 120 }] },
+      { cat: "كريب", name: "كريب شاورما لحمة", desc: "كريب لحوم", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب فاهيتا لحمة", desc: "كريب لحوم", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب كفتة", desc: "كريب لحوم", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب برجر", desc: "كريب لحوم", opts: [{ label: "كريب", price: 100 }] },
+      { cat: "كريب", name: "كريب هوت دوج", desc: "كريب لحوم", opts: [{ label: "كريب", price: 80 }] },
+      { cat: "كريب", name: "كريب ميكس لحوم", desc: "برجر - هوت دوج - كفتة", opts: [{ label: "كريب", price: 130 }] },
+      { cat: "كريب", name: "كريب كرانشي + بانيه", desc: "كريب ميكس", opts: [{ label: "كريب", price: 110 }] },
+      { cat: "كريب", name: "كريب كرانشي + بطاطس", desc: "كريب ميكس", opts: [{ label: "كريب", price: 110 }] },
+      { cat: "كريب", name: "كريب كرانشي + صدور", desc: "كريب ميكس", opts: [{ label: "كريب", price: 120 }] },
+      { cat: "كريب", name: "كريب كرانشي + كوردن", desc: "كريب ميكس", opts: [{ label: "كريب", price: 120 }] },
+      { cat: "كريب", name: "كريب تشيكن رانش", desc: "استربس + شيش + رومي مدخن", opts: [{ label: "كريب", price: 130 }] },
+      { cat: "كريب", name: "كريب الجحيم", desc: "بانيه + شيش + استربس", opts: [{ label: "كريب", price: 130 }] },
+      { cat: "كريب", name: "كريب تشكين باربيكيو", desc: "شيش + صدور + استربس", opts: [{ label: "كريب", price: 140 }] },
+      { cat: "كريب", name: "كريب ZEW", desc: "هوت دوج + بانيه + شيش + استربس", opts: [{ label: "كريب", price: 140 }] },
+      { cat: "كريب", name: "كريب ديناميت", desc: "انجوس + بيكون + كفتة", opts: [{ label: "كريب", price: 150 }] },
+      { cat: "كريب", name: "كريب ميكس جريل", desc: "شيش + صدور + كفتة", opts: [{ label: "كريب", price: 150 }] },
+      { cat: "كريب", name: "كريب الكوكو", desc: "كوردن + شيش + صدور + استربس", opts: [{ label: "كريب", price: 150 }] },
+      { cat: "كريب", name: "كريب موكا", desc: "شيش + استربس + صدور + كوردن + كفتة + سلامي + كونو", opts: [{ label: "كريب", price: 200 }] },
+
+      // وافل وبان كيك وديسيرت وطواجن
+      { cat: "حلويات وطواجن", name: "وافل شوكولاتة", desc: "وافل", opts: [{ label: "قطعة", price: 70 }] },
+      { cat: "حلويات وطواجن", name: "وافل كاراميل", desc: "وافل", opts: [{ label: "قطعة", price: 70 }] },
+      { cat: "حلويات وطواجن", name: "وافل كندر", desc: "وافل", opts: [{ label: "قطعة", price: 75 }] },
+      { cat: "حلويات وطواجن", name: "وافل لوتس", desc: "وافل", opts: [{ label: "قطعة", price: 75 }] },
+      { cat: "حلويات وطواجن", name: "وافل نوتيلا", desc: "وافل", opts: [{ label: "قطعة", price: 80 }] },
+      { cat: "حلويات وطواجن", name: "وافل بستاشيو", desc: "وافل", opts: [{ label: "قطعة", price: 90 }] },
+      { cat: "حلويات وطواجن", name: "وافل موكا", desc: "وافل", opts: [{ label: "قطعة", price: 140 }] },
+      { cat: "حلويات وطواجن", name: "بان كيك شوكليت", desc: "بان كيك", opts: [{ label: "طبق", price: 60 }] },
+      { cat: "حلويات وطواجن", name: "بان كيك كاراميل", desc: "بان كيك", opts: [{ label: "طبق", price: 70 }] },
+      { cat: "حلويات وطواجن", name: "وافل كيك كندر", desc: "بان كيك", opts: [{ label: "طبق", price: 75 }] },
+      { cat: "حلويات وطواجن", name: "بان كيك لوتس", desc: "بان كيك", opts: [{ label: "طبق", price: 65 }] },
+      { cat: "حلويات وطواجن", name: "بان كيك نوتيلا", desc: "بان كيك", opts: [{ label: "طبق", price: 70 }] },
+      { cat: "حلويات وطواجن", name: "بان كيك بستاشيو", desc: "بان كيك", opts: [{ label: "طبق", price: 80 }] },
+      { cat: "حلويات وطواجن", name: "بان كيك موكا", desc: "بان كيك", opts: [{ label: "طبق", price: 130 }] },
+      { cat: "حلويات وطواجن", name: "طاجن لوتس", desc: "طواجن حلو", opts: [{ label: "طاجن", price: 65 }] },
+      { cat: "حلويات وطواجن", name: "طاجن نوتيلا", desc: "طواجن حلو", opts: [{ label: "طاجن", price: 75 }] },
+      { cat: "حلويات وطواجن", name: "طاجن شوكلت اوريو", desc: "طواجن حلو", opts: [{ label: "طاجن", price: 85 }] },
+      { cat: "حلويات وطواجن", name: "طاجن موكا", desc: "طواجن حلو", opts: [{ label: "طاجن", price: 120 }] },
+      { cat: "حلويات وطواجن", name: "مولتن كيك", desc: "Dessert", opts: [{ label: "قطعة", price: 110 }] },
+      { cat: "حلويات وطواجن", name: "مولتن لوتس بايتس", desc: "Dessert", opts: [{ label: "طبق", price: 130 }] },
+      { cat: "حلويات وطواجن", name: "تشيز كيك", desc: "Dessert", opts: [{ label: "قطعة", price: 90 }] },
+      { cat: "حلويات وطواجن", name: "آيس كريم", desc: "آيس كريم", opts: [{ label: "صغير", price: 15 }, { label: "وسط", price: 25 }, { label: "كبير", price: 35 }] },
+      { cat: "حلويات وطواجن", name: "آيس كريم موكا", desc: "آيس كريم", opts: [{ label: "بولة/طبق", price: 120 }] },
+
+      // قهوة ومشروبات ساخنة وهوت ميلك وبوبا
+      { cat: "قهوة وساخن", name: "قهوة تركي", desc: "Coffee", opts: [{ label: "فنجان", price: 25 }] },
+      { cat: "قهوة وساخن", name: "قهوة تركي محوج", desc: "Coffee", opts: [{ label: "فنجان", price: 30 }] },
+      { cat: "قهوة وساخن", name: "قهوة مخصوص", desc: "Coffee", opts: [{ label: "فنجان", price: 35 }] },
+      { cat: "قهوة وساخن", name: "قهوة فرنساوي", desc: "Coffee", opts: [{ label: "فنجان", price: 40 }] },
+      { cat: "قهوة وساخن", name: "قهوة بندق", desc: "Coffee", opts: [{ label: "فنجان", price: 45 }] },
+      { cat: "قهوة وساخن", name: "اسبريسو", desc: "Especially Coffee", opts: [{ label: "سنجل", price: 25 }, { label: "دبل", price: 30 }] },
+      { cat: "قهوة وساخن", name: "كورتادو", desc: "Especially Coffee", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "قهوة وساخن", name: "ميكاتو", desc: "Especially Coffee", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "قهوة وساخن", name: "فلات وايت", desc: "Especially Coffee", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "قهوة وساخن", name: "كابتشينو", desc: "Especially Coffee", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "قهوة وساخن", name: "لاتيه", desc: "Especially Coffee", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "قهوة وساخن", name: "اسبانش لاتيه", desc: "Especially Coffee", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "قهوة وساخن", name: "شاي أحمد تي", desc: "Hot Drinks", opts: [{ label: "كوب", price: 20 }] },
+      { cat: "قهوة وساخن", name: "ينسون", desc: "Hot Drinks", opts: [{ label: "كوب", price: 20 }] },
+      { cat: "قهوة وساخن", name: "نعناع", desc: "Hot Drinks", opts: [{ label: "كوب", price: 20 }] },
+      { cat: "قهوة وساخن", name: "ليمون جنزبيل", desc: "Hot Drinks", opts: [{ label: "كوب", price: 20 }] },
+      { cat: "قهوة وساخن", name: "كركديه", desc: "Hot Drinks", opts: [{ label: "كوب", price: 20 }] },
+      { cat: "قهوة وساخن", name: "شاي أخضر", desc: "Hot Drinks", opts: [{ label: "كوب", price: 20 }] },
+      { cat: "قهوة وساخن", name: "نسكافيه", desc: "Hot Drinks", opts: [{ label: "كوب", price: 25 }] },
+      { cat: "قهوة وساخن", name: "قرفة سادة", desc: "Hot Drinks", opts: [{ label: "كوب", price: 30 }] },
+      { cat: "قهوة وساخن", name: "أعشاب", desc: "Hot Drinks", opts: [{ label: "كوب", price: 35 }] },
+      { cat: "قهوة وساخن", name: "شاي حليب", desc: "Hot Drinks", opts: [{ label: "كوب", price: 40 }] },
+      { cat: "قهوة وساخن", name: "هوت سيدر", desc: "Hot Drinks", opts: [{ label: "كوب", price: 40 }] },
+      { cat: "قهوة وساخن", name: "سحلب مكسرات", desc: "Hot Milk", opts: [{ label: "صغير", price: 35 }, { label: "كبير", price: 50 }] },
+      { cat: "قهوة وساخن", name: "هوت شوكلت", desc: "Hot Milk", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "قهوة وساخن", name: "هوت شوكلت مارشيميلو", desc: "Hot Milk", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "قهوة وساخن", name: "هوت لوتس", desc: "Hot Milk", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "قهوة وساخن", name: "هوت نوتيلا", desc: "Hot Milk", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "قهوة وساخن", name: "هوت كيدز", desc: "Hot Milk", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "قهوة وساخن", name: "هوت أوريو", desc: "Hot Milk", opts: [{ label: "كوب", price: 75 }] },
+      { cat: "قهوة وساخن", name: "بوبا لاتيه", desc: "Bupa", opts: [{ label: "كوب", price: 85 }] },
+      { cat: "قهوة وساخن", name: "بوبا فواكه", desc: "Bupa", opts: [{ label: "كوب", price: 90 }] },
+
+      // آيس كوفي وميلك شيك
+      { cat: "آيس كوفي وميلك شيك", name: "آيس امريكانو", desc: "Ice Coffee", opts: [{ label: "كوب", price: 40 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "آيس لاتيه", desc: "Ice Coffee", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ايس تي خوخ", desc: "Ice Coffee", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ايس تي أناناس", desc: "Ice Coffee", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "فرابية كلاسيك", desc: "Ice Coffee", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "آيس كراميل ميكاتو", desc: "Ice Coffee", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "آيس موكا (وايت - دارك)", desc: "Ice Coffee", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "بلو آيس لاتيه", desc: "Ice Coffee", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "فرابية شوكولاتة", desc: "Ice Coffee", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "فرابية وايت", desc: "Ice Coffee", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "فرابية لوتس", desc: "Ice Coffee", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "فرابية كاراميل", desc: "Ice Coffee", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "آيس اسبانش لاتيه", desc: "Ice Coffee", opts: [{ label: "كوب", price: 75 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك فانيليا", desc: "Milkshake", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك شيكولاته", desc: "Milkshake", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك مانجو", desc: "Milkshake", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك فراولة", desc: "Milkshake", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك توت", desc: "Milkshake", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك نوتيلا", desc: "Milkshake", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك لوتس", desc: "Milkshake", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "آيس كوفي وميلك شيك", name: "ميلك تشيك أوريو", desc: "Milkshake", opts: [{ label: "كوب", price: 75 }] },
+
+      // موهيتو وسموزي وفريش ومشروبات
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو كلاسيك", desc: "Ice Soda", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو جيلي كولا", desc: "Ice Soda", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو شيري كولا", desc: "Ice Soda", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو فراولة", desc: "Ice Soda", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو أناناس", desc: "Ice Soda", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو تفاح أخضر", desc: "Ice Soda", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو كيوي", desc: "Ice Soda", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو اسكويتش منت", desc: "Ice Soda", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو بلو بري", desc: "Ice Soda", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو ميكس بري", desc: "Ice Soda", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو باشون", desc: "Ice Soda", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو سان باشون", desc: "Ice Soda", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو مانجو باشون", desc: "Ice Soda", opts: [{ label: "كوب", price: 75 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو موكا", desc: "Ice Soda", opts: [{ label: "كوب", price: 110 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موهيتو ريد باور", desc: "Ice Soda", opts: [{ label: "كوب", price: 120 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي ليمون نعناع", desc: "Smoothie", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي بطيخ", desc: "Smoothie", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي أناناس", desc: "Smoothie", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي فراولة", desc: "Smoothie", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي بلوبيري", desc: "Smoothie", opts: [{ label: "كوب", price: 55 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي ميكس بيري", desc: "Smoothie", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي مانجو", desc: "Smoothie", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي خوخ", desc: "Smoothie", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي تفاح أخضر", desc: "Smoothie", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي باشون فروت", desc: "Smoothie", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي مانجو كيوي", desc: "Smoothie", opts: [{ label: "كوب", price: 65 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سموزي بطيخ - فراولة - نعناع", desc: "Smoothie", opts: [{ label: "كوب", price: 70 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير ليمون", desc: "Fresh", opts: [{ label: "صغير", price: 30 }, { label: "كبير", price: 40 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير برتقال", desc: "Fresh", opts: [{ label: "كوب", price: 40 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير أناناس", desc: "Fresh", opts: [{ label: "كوب", price: 40 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير جوافة", desc: "Fresh", opts: [{ label: "كوب", price: 45 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير مانجو", desc: "Fresh", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير فراولة", desc: "Fresh", opts: [{ label: "كوب", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "عصير كيوي", desc: "Fresh", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "موز حليب", desc: "Fresh", opts: [{ label: "كوب", price: 60 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "كوكتيل موكا", desc: "Fresh", opts: [{ label: "كوب", price: 80 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "لبن العصفور", desc: "Fresh", opts: [{ label: "كوب", price: 100 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "فروت سالاد", desc: "Fruit Salad", opts: [{ label: "طبق", price: 50 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "فروت سالاد أيس كريم", desc: "Fruit Salad", opts: [{ label: "طبق", price: 70 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "بيبسي", desc: "Cola", opts: [{ label: "عبوة", price: 25 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "سفن", desc: "Cola", opts: [{ label: "عبوة", price: 25 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "مرندا", desc: "برتقال - تفاح", opts: [{ label: "عبوة", price: 25 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "شويبس", desc: "أناناس - رمان", opts: [{ label: "عبوة", price: 25 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "فيروز", desc: "أناناس - كمثري - خوخ - تين شوكي", opts: [{ label: "عبوة", price: 30 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "تويست", desc: "اوريجنال - توت - مانجو - خوخ", opts: [{ label: "عبوة", price: 25 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "بريل", desc: "Cola", opts: [{ label: "عبوة", price: 35 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "ريد بول", desc: "مشروبات طاقة", opts: [{ label: "عبوة", price: 70 }] },
+      { cat: "موهيتو وسموزي وفريش", name: "مياة", desc: "مياه معدنية", opts: [{ label: "عبوة", price: 10 }] }
     ];
 
     let activeCat = "الكل";
@@ -247,12 +499,16 @@
       });
     }
 
-    function changeQty(id, delta) {
-      const item = MENU.find(m => m.id === id);
-      if (!item) return;
-      const next = (cart[id]?.qty || 0) + delta;
-      if (next <= 0) delete cart[id];
-      else cart[id] = { name: item.name, price: item.price, qty: next };
+    function changeQty(key, name, label, price, delta) {
+      const next = (cart[key]?.qty || 0) + delta;
+      if (next <= 0) delete cart[key];
+      else cart[key] = { name, label, price, qty: next };
+      updateCart();
+      renderList();
+    }
+
+    function clearCart() {
+      Object.keys(cart).forEach(k => delete cart[k]);
       updateCart();
       renderList();
     }
@@ -264,7 +520,7 @@
 
       const filtered = MENU.filter(m => {
         const catOk = activeCat === "الكل" || m.cat === activeCat;
-        const qOk = !q || m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        const qOk = !q || m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q);
         return catOk && qOk;
       });
 
@@ -273,20 +529,32 @@
         return;
       }
 
-      filtered.forEach(m => {
-        const qty = cart[m.id]?.qty || 0;
+      filtered.forEach((m, idx) => {
         const div = document.createElement("div");
         div.className = "item";
+        const pills = m.opts.map((o, oIdx) => {
+          const key = `${m.cat}_${idx}_${oIdx}`;
+          const qty = cart[key]?.qty || 0;
+          return `
+            <div class="size-pill">
+              <span>${o.label}</span>
+              <span class="price">${o.price} ج.م</span>
+              <div class="qty-box">
+                ${qty > 0 ? `<button class="qty-btn" onclick="changeQty('${key}','${m.name}','${o.label}',${o.price},-1)">-</button><span class="qty-num">${qty}</span>` : ""}
+                <button class="qty-btn add" onclick="changeQty('${key}','${m.name}','${o.label}',${o.price},1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
         div.innerHTML = `
-          <div>
-            <h3>${m.name}</h3>
-            <div class="desc">${m.desc}</div>
-            <div class="price">${m.price} ج.م</div>
+          <div class="item-top">
+            <div>
+              <h3>${m.name}</h3>
+              <div class="desc">${m.desc}</div>
+            </div>
           </div>
-          <div class="qty-box">
-            ${qty > 0 ? `<button class="qty-btn" onclick="changeQty(${m.id}, -1)">-</button><span class="qty-num">${qty}</span>` : ""}
-            <button class="qty-btn add" onclick="changeQty(${m.id}, 1)">+</button>
-          </div>
+          <div class="sizes">${pills}</div>
         `;
         el.appendChild(div);
       });
@@ -306,10 +574,11 @@
       const lines = items.map(v => {
         const sub = v.qty * v.price;
         total += sub;
-        return `• ${v.name} × ${v.qty} = ${sub} ج.م`;
+        const sizeTxt = v.label && !["طبق","ساندوتش","رول","كريب","قطعة","طاجن","عبوة","بولة/طبق","فنجان","كوب"].includes(v.label) ? ` (${v.label})` : "";
+        return `• ${v.name}${sizeTxt} × ${v.qty} = ${sub} ج.م`;
       });
       const text = [
-        "طلب جديد - كافيه موكا (Moka Cafe)",
+        "طلب جديد - مطعم وكافيه موكا",
         `نوع الطلب: ${orderType}`,
         "------------------------",
         ...lines,
